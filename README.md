@@ -4,6 +4,15 @@
 
 Cross-OS eye-tracked glasses-free 3D CLI and stdio MCP server for Samsung Odyssey 3D, Acer SpatialLabs, ASUS Spatial Vision, and Lenovo ThinkVision 27 3D (`869,584` bytes / `849 KB` stripped macOS `arm64` binary, zero external runtime dependencies).
 
+## Try Free Without a 3D Display
+
+```bash
+brew install raydeoliveira/tap/glassweave
+glassweave probe --fixture samsung-odyssey-3d --json
+```
+
+Returns the simulated Odyssey 3D G90XF display identity and UVC eye-tracker profile locally with zero DDC/CI or HID writes.
+
 ## What It Does and Does Not Do
 
 | Capability | Status | Notes / Requirements |
