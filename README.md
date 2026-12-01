@@ -86,3 +86,5 @@ Run `glassweave --help` for human CLI usage, `glassweave --describe` for the JSO
 ## License & Security
 
 - Security policy: [SECURITY.md](SECURITY.md)
+
+Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries, private source code, and hosted Pro/API services remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
