@@ -1,27 +1,18 @@
 # GlassWeave
 
-> **Product Hub:** [raymonddeoliveira.com/software](https://www.raymonddeoliveira.com/software#glassweave) · **Buy GlassWeave Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_RVXA4XqANyC7aXm12WybluTFQ7u2cxvoClgln2MWxuk) · **Complete 4-CLI Bundle ($49, save $57):** [Bundle Checkout](https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/glassweave) · **Free Core:** `brew tap raydeoliveira/tap && brew install glassweave`
+> **Product Hub:** [raymonddeoliveira.com/software#glassweave](https://www.raymonddeoliveira.com/software#glassweave) · **Releases:** [GitHub Releases](https://github.com/raydeoliveira/glassweave/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/glassweave) · **Official MCP Registry:** [io.github.raydeoliveira/glassweave](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fglassweave/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/glassweave` · **Skill:** `npx skills add raydeoliveira/glassweave`
 
-Cross-OS eye-tracked glasses-free 3D CLI and stdio MCP server for Samsung Odyssey 3D, Acer SpatialLabs, ASUS Spatial Vision, and Lenovo ThinkVision 27 3D (`869,584` bytes / `849 KB` stripped macOS `arm64` binary, zero external runtime dependencies).
-
-## Try Free Without a 3D Display
-
-```bash
-brew install raydeoliveira/tap/glassweave
-glassweave probe --fixture samsung-odyssey-3d --json
-```
-
-Returns the simulated Odyssey 3D G90XF display identity and UVC eye-tracker profile locally with zero DDC/CI or HID writes.
+Cross-OS eye-tracked glasses-free 3D CLI and stdio MCP server for Samsung Odyssey 3D, Acer SpatialLabs, ASUS Spatial Vision, and Lenovo ThinkVision 27 3D (~940 KB stripped macOS `arm64` binary, zero external runtime dependencies). The four display descriptors are clean-room placeholders: none has been tested on the physical monitor.
 
 ## What It Does and Does Not Do
 
 | Capability | Status | Notes / Requirements |
 |---|---|---|
-| 4-vendor optical table (`vendors`) | Supported | Samsung Odyssey 3D, Acer SpatialLabs, ASUS Spatial Vision, Lenovo ThinkVision 27 3D + `<config-dir>/vendors.json` overrides |
-| DDC/CI & USB-HID lens switching (`switch`, `restore`) | Supported | VESA DDC/CI (`0x37`, `0x6E`/`0x6F`, `0x51`, `0x50` XOR) via isolated `IOAVService*` SPI (`dlsym`) + `IOHIDDevice`; `#if os(Linux)` `/dev/i2c-*` & `/dev/hidraw*` via `CGlassWeaveLinux` |
-| UVC eye tracking (`track`) | Supported | macOS `AVFoundation` + `Vision` `VNDetectFaceLandmarksRequest` (requires Camera TCC permission); `#if os(Linux)` V4L2 probe; `--eye-coords`, stdin JSONL, `GLASSWEAVE_UVC_TRACE`, `--fixture` |
-| Eye-tracked lenticular shaders (`weave`, `calibrate`) | Supported | Runtime-compiled Metal MSL (`lenticular`, `row-interlaced`, `col-interlaced`, `checkerboard`, `full-sbs`, `half-sbs`, `tab`, `dubois-anaglyph`), `shaders/lenticular.glsl`, `shaders/lenticular.wgsl`, CPU parity oracle |
-| Proprietary vendor firmware opcodes | Honest limit | Vendor 3D lens-toggle VCP/HID registers are undocumented publicly; clean-room defaults are provided and overridable via `--config-dir <dir>/vendors.json`. Always test with `--dry-run` first |
+| 4-vendor optical table (`vendors`) | Implemented; descriptors unverified | Samsung Odyssey 3D, Acer SpatialLabs, ASUS Spatial Vision, Lenovo ThinkVision 27 3D. Every built-in entry reports `verified: false` and a `provenance` note in `vendors --json`; `<config-dir>/vendors.json` overrides use the same keys |
+| DDC/CI & USB-HID lens switching (`switch`, `restore`) | Implemented, unverified on hardware | VESA DDC/CI (`0x37`, `0x6E`/`0x6F`, `0x51`, `0x50` XOR) via isolated `IOAVService*` SPI (`dlsym`), sent only to the display whose EDID vendor/product IDs match the descriptor, + `IOHIDDevice` matched by the descriptor's USB vendor/product IDs; `#if os(Linux)` `/dev/i2c-*` & `/dev/hidraw*` via `CGlassWeaveLinux`. Tested against fixtures, the simulator and fake ports only. A live write on an unverified descriptor needs `--allow-unverified` (MCP: `allow_unverified: true`) |
+| UVC eye tracking (`track`) | Supported | macOS `AVFoundation` + `Vision` `VNDetectFaceLandmarksRequest` (requires Camera TCC permission); `#if os(Linux)` V4L2 probe; `--eye-coords`, stdin JSONL, `GLASSWEAVE_UVC_TRACE`, `--fixture`; `--count` is capped at 10,000 samples |
+| Eye-tracked lenticular shaders (`weave`, `calibrate`) | Supported | Runtime-compiled Metal MSL (`lenticular`, `row-interlaced`, `col-interlaced`, `checkerboard`, `full-sbs`, `half-sbs`, `tab`, `dubois-anaglyph`), `shaders/lenticular.glsl`, `shaders/lenticular.wgsl`, CPU parity oracle. Eye-tracked phase shift = `x_mid / (2 * zone_pitch_mm) * (optimal_view_mm / z_mid)`; the 63 mm default zone pitch (`--zone-pitch-mm`) is an assumption, not a measured panel constant. `calibrate` sweeps pitch, slant and phase on a synthetic red/blue pair (at most 64 values per range); `optimal_view_mm` is passed through, not measured |
+| Proprietary vendor firmware opcodes | Honest limit | Vendor 3D lens-toggle VCP/HID registers are undocumented publicly; clean-room defaults are provided and overridable via `--config-dir <dir>/vendors.json`. Always test with `--dry-run` first; a live write needs `--allow-unverified` until an entry says `"verified": true` |
 
 ## Install & Uninstall
 
@@ -32,7 +23,7 @@ brew install raydeoliveira/tap/glassweave
 glassweave probe --fixture samsung-odyssey-3d --json
 ```
 
-The release page provides the macOS archive, MCP bundle and SHA-256 checksums. [Version 0.1.0 downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.1.0)
+The release page provides the macOS archive, MCP bundle and SHA-256 checksums. [Version 0.2.0 downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.0)
 
 ### Uninstall
 
@@ -51,7 +42,7 @@ npx skills add raydeoliveira/glassweave
 
 ```bash
 $ glassweave --version
-glassweave 0.1.0 (commercial, arm64)
+glassweave 0.2.0 (commercial, arm64)
 
 $ glassweave probe --fixture samsung-odyssey-3d --json
 {"data":{"cameras":[{"id":"sim-uvc-0","is_external":true,"name":"Simulated UVC Eye Tracker (fixture:samsung-odyssey-3d)"}],"display_identity":{"manufacturer_code":"samsung","monitor_name":"Odyssey 3D G90XF","product_id_hex":"7412","vendor_id_hex":"4c2d"},"displays":[{"lens_mode":"2d","model":"Odyssey 3D G90XF","product_id_hex":"7412","vendor":"samsung","vendor_id_hex":"4c2d"}]},"error":null,"ok":true,"schema_version":1}
@@ -59,32 +50,42 @@ $ glassweave probe --fixture samsung-odyssey-3d --json
 $ glassweave switch --mode 3d --fixture samsung --snapshot-dir /tmp/gw-snap --dry-run --json
 {"data":{"applied":false,"confirmed":false,"display":{"lens_mode":"2d","model":"Odyssey 3D G90XF","product_id_hex":"7412","vendor":"samsung","vendor_id_hex":"4c2d"},"dry_run":true,"interrupted":false,"note":"Dry-run plan for Odyssey 3D G90XF: 2d -> 3d via ddc.","planned_frame_hex":"51 84 03 ea 00 01 53","previous_mode":"2d","rolled_back":false,"snapshot_path":"/tmp/gw-snap/lens_snapshot_4c2d_7412.json","target_mode":"3d","transport":"ddc","verified":false},"error":null,"ok":true,"schema_version":1}
 
-# UNIX composability: pipe calibrate optical_profile into eye-tracked weave
+$ glassweave restore --fixture samsung --snapshot-dir /tmp/gw-snap --dry-run --json
+{"data":{"applied":false,"confirmed":false,"display":{"lens_mode":"2d","model":"Odyssey 3D G90XF","product_id_hex":"7412","vendor":"samsung","vendor_id_hex":"4c2d"},"dry_run":true,"interrupted":false,"note":"Dry-run plan for Odyssey 3D G90XF: write 2d via ddc. Nothing was written and the snapshot was kept.","planned_frame_hex":"51 84 03 ea 00 00 52","previous_mode":"2d","rolled_back":false,"snapshot_path":"/tmp/gw-snap/lens_snapshot_4c2d_7412.json","target_mode":"2d","transport":"ddc","verified":false},"error":null,"ok":true,"schema_version":1}
+
+# UNIX composability: pipe calibrate optical_profile into eye-tracked weave.
+# The dry run opens frame_sbs.png (a 1920x1080 full-SBS PNG) and checks it exactly as the real run would.
 $ glassweave calibrate --vendor samsung --json \
   | glassweave weave --input frame_sbs.png --output woven.png --eye-coords 0,0,650,63,0,650 --dry-run --from-json - --json
+{"data":{"delta_phase":0.25,"dry_run":true,"effective_phase":0.25,"elapsed_ms":0,"eye_height":1080,"eye_width":960,"gpu_name":"Apple M4 Max","in_layout":"full-sbs","input_path":"frame_sbs.png","media_artifact":{"eye_height":1080,"eye_width":960,"frames_processed":0,"out_layout":"lenticular","output_height":1080,"output_path":"woven.png","output_width":960},"out_layout":"lenticular","output_height":1080,"output_path":"woven.png","output_width":960},"error":null,"ok":true,"schema_version":1}
 ```
+
+The dry runs above write nothing: `/tmp/gw-snap` and `woven.png` are not created. `delta_phase` is `31.5 / (2 * 63) * (650 / 650) = 0.25`: the eye midpoint is 31.5 mm right of centre at the Samsung profile's 650 mm viewing distance, with the default 63 mm zone pitch.
 
 ## Safety & Rollback
 
-- **Pre-switch snapshot**: Persists `lens_snapshot_<vid>_<pid>.json` atomically before any DDC/CI or USB-HID write, rejecting symbolic links via `lstat` (exit `4`).
+- **Pre-switch snapshot**: `switch` persists `lens_snapshot_<vid>_<pid>.json` atomically before any DDC/CI or USB-HID write, rejecting symbolic links via `lstat` (exit `4`). A second `switch` keeps an existing snapshot whose prior mode is `2d`.
+- **Readback and rollback**: after the write, `switch` reads the lens back. If the readback differs or fails, it writes the previous mode back, up to 3 attempts 50 ms apart, and reports `ROLLBACK_FAILED` (exit `1`) when the previous mode still does not read back.
 - **Non-TTY protection**: Refuses mutating `switch` calls in non-interactive pipelines without `--yes` (exit `2`).
-- **15s auto-revert & signals**: Installs non-restarting `sigaction` (`sa_flags = 0`) on `SIGINT` and `SIGTERM` during `poll()`; unconfirmed 3D mode reverts to `2d` on timeout (exit `1`) or signal (exit `130`).
-- **Explicit `restore`**: `glassweave restore --vendor <name>` reverts to `2d` without requiring a Pro license.
+- **Timed auto-revert (TTY only)**: at a terminal, `switch` waits up to `--confirm-timeout` seconds (default 15) for `y` + Enter and writes the previous mode back on timeout (exit `1`) or on `SIGINT`, `SIGTERM`, `SIGHUP` or `SIGQUIT` (exit `130`). Non-restarting `sigaction` handlers (`sa_flags = 0`) are installed before the lens write and stay installed until the rollback write has finished.
+- **No auto-revert with `--yes` or MCP**: a switch confirmed by `--yes` or made through the MCP `switch_lens_mode` tool stays in 3D. Return to 2D with `glassweave restore --vendor <name>` or the MCP `restore_lens_mode` tool. Both default to `~/.config/glassweave/snapshots` (`--snapshot-dir` / `snapshot_dir` override it).
+- **Explicit `restore`**: always writes the `2d` frame (a stored 3D mode is never replayed), reads the lens back and reports `verified` from that readback; it needs no Pro license. `restore --dry-run` writes nothing and keeps the snapshot.
+- **Unverified descriptors**: a live `switch` or `restore` on a descriptor with `verified: false` exits `2` unless `--allow-unverified` (MCP: `allow_unverified: true`) is passed. Fixtures and `--sim` need no acknowledgement.
 - **OS Permissions**: USB-HID requires macOS Input Monitoring; live UVC tracking requires Camera permission (`System Settings -> Privacy & Security`). Denied permissions return exit `4`.
 
 ## Exit Codes & Discovery
 
 - `0`: Success
-- `1`: Runtime failure or confirmation timeout rollback
-- `2`: Invalid usage, NaN/Inf/bounds error, non-TTY without `--yes`, or upstream `--from-json` `ok: false`
+- `1`: Runtime failure, confirmation-timeout rollback, `ROLLBACK_FAILED`, or a PNG write failure (`STORAGE_FAILURE`; an existing output file is left unchanged)
+- `2`: Invalid usage, NaN/Inf/bounds error (`track --count` above 10,000, a calibrate range above 64 values), input the weave cannot use (missing file, odd-width half-SBS, full-SBS narrower or TAB shorter than 2 pixels, a side above 16,384 pixels), an existing `weave` output without `--yes` or a TTY, non-TTY `switch` without `--yes`, a live lens write on an unverified descriptor without `--allow-unverified`, or upstream `--from-json` `ok: false`
 - `3`: Supported 3D display or UVC camera unavailable (default when no physical hardware is attached and no `--fixture`/`--sim` is given)
-- `4`: OS TCC permission denied or symlink rejected
-- `130`: `SIGINT`/`SIGTERM` received after automatic rollback to `2d`
+- `4`: OS TCC permission denied, symlink rejected, or `weave` output directory not writable
+- `5`: Pro license required/invalid (never emitted under `-DOSS_EDITION`)
+- `130`: `SIGINT`/`SIGTERM`/`SIGHUP`/`SIGQUIT` received after the previous lens mode was written back
 
-Run `glassweave --help` for human CLI usage, `glassweave --describe` for the JSON capability manifest, or `glassweave mcp` for stdio JSON-RPC 2.0 MCP tools.
+Run `glassweave` or `glassweave --help` for human CLI usage (`--help --json` wraps it in the JSON envelope), `glassweave --describe` for the JSON capability manifest, or `glassweave mcp` for stdio JSON-RPC 2.0 MCP tools.
 
 ## License & Security
 
+- License: [LICENSE](LICENSE) (Commercial Free Core + Polar.sh Pro, or MIT-ready open-source build with `-DOSS_EDITION`)
 - Security policy: [SECURITY.md](SECURITY.md)
-
-Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries, private source code, and hosted Pro/API services remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
