@@ -3,7 +3,7 @@
   "name": "io.github.raydeoliveira/glassweave",
   "title": "GlassWeave",
   "description": "Eye-tracked glasses-free 3D display CLI & MCP server with DDC/CI switching and shaders.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "websiteUrl": "https://github.com/raydeoliveira/glassweave",
   "repository": {
     "url": "https://github.com/raydeoliveira/glassweave",
@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/raydeoliveira/glassweave/releases/download/v0.2.0/glassweave-0.2.0-macos-arm64.mcpb",
-      "version": "0.2.0",
-      "fileSha256": "0730e277f78ea584efef65b34bfe3f5f3f053c3c841025f7d6cd289ff1faef5d",
+      "identifier": "https://github.com/raydeoliveira/glassweave/releases/download/v0.2.1/glassweave-0.2.1-macos-arm64.mcpb",
+      "version": "0.2.1",
+      "fileSha256": "4d1fc707980252ed5b4271e49eb2d7aad5dd22909cebcd831d9155b018060e86",
       "transport": {
         "type": "stdio"
       },

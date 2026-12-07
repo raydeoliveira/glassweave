@@ -2,6 +2,20 @@
 
 All notable changes to GlassWeave are documented in this file.
 
+## [0.2.1] - 2026-12-07
+
+### Added
+- Linux x86_64 build, `glassweave-0.2.1-linux-x86_64.tar.gz`, compiled on Ubuntu 22.04 with Swift 6.4.3 and the Swift runtime linked in. It needs glibc 2.35 or newer and libcurl 4 (`libcurl4` on Debian and Ubuntu). Before release, `--version` and an MCP `initialize` + `tools/list` run from the archive in `debian:bookworm-slim` as user `nobody`.
+- On Linux, `probe`, `vendors`, `switch`, `restore`, `calibrate`, `license` and `mcp` work as on macOS, and `track` reads `--fixture`, `--eye-coords` or `GLASSWEAVE_UVC_TRACE`. Lens writes go to `/dev/i2c-*` (DDC/CI) and `/dev/hidraw*` (USB-HID); like the macOS paths, they have not been tried on a physical 3D monitor.
+
+### Not available on Linux
+- `weave` exits `3` (`HARDWARE_UNAVAILABLE`, "Metal GPU renderer is only available on macOS.") and the MCP `weave_lenticular_frame` tool returns `HARDWARE_UNAVAILABLE`: the renderer is Metal-only.
+- Live `track` finds V4L2 cameras under `/dev/video*` but does no face-landmark inference.
+
+### Changed
+- Nothing changes on macOS except the version number.
+- The test suite builds and runs on Linux: 98 tests there, 4 of them skipped because they need Metal. All 119 run on macOS.
+
 ## [0.2.0] - 2026-12-06
 
 Every change below was exercised with fixtures, the lens simulator, fake ports, PTYs and loopback stubs. None was tested on a physical 3D monitor.

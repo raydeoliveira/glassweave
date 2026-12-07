@@ -9,7 +9,8 @@
 - **AI-Agent Native (`--describe`, `--json`, `mcp`)**: Deterministic exit codes (`0,1,2,3,4,5,130`), `--from-json -` UNIX composability, and stdio JSON-RPC 2.0 `glassweave mcp` with 6 tools; `switch_lens_mode`, `restore_lens_mode` and `weave_lenticular_frame` default to `dry_run: true`.
 
 ## Install
-- Homebrew: `brew install raydeoliveira/tap/glassweave`
+- Homebrew (macOS arm64, Linux x86_64): `brew install raydeoliveira/tap/glassweave`
+- Linux x86_64 archive (glibc 2.35+, libcurl 4): `glassweave-0.2.1-linux-x86_64.tar.gz` on the v0.2.1 release, or the repository `Dockerfile` (`glassweave mcp` as user `nobody`). `weave` is macOS-only (Metal) and exits `3` on Linux.
 - Agent Skill: `SKILL.md` in repository root (`skills.sh` compatible)
 - MCP Manifest: `server.json` (`io.github.raydeoliveira/glassweave`)
 
