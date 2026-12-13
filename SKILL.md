@@ -13,7 +13,7 @@ description: >-
 
 ## Install & Discovery
 
-The v0.1.0 CLI and MCP bundle run on Apple Silicon with macOS 14 or later. Physical lens controls depend on the monitor and its firmware.
+The v0.2.1 CLI and MCP bundle run on Apple Silicon with macOS 14+ (~940 KB) and on x86_64 Linux with glibc 2.35+ and libcurl 4 (~60 MB; every command except the Metal-only `weave` runs on Linux, and DDC/CI/HID use `/dev/i2c-*` and `/dev/hidraw*`). Physical lens controls depend on the monitor and its firmware. [Release downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.1)
 
 ```bash
 brew install raydeoliveira/tap/glassweave

@@ -1,8 +1,20 @@
 # GlassWeave
 
+[![raydeoliveira/glassweave MCP server](https://glama.ai/mcp/servers/raydeoliveira/glassweave/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/glassweave)
+
 > **Product Hub:** [raymonddeoliveira.com/software#glassweave](https://www.raymonddeoliveira.com/software#glassweave) · **Releases:** [GitHub Releases](https://github.com/raydeoliveira/glassweave/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/glassweave) · **Official MCP Registry:** [io.github.raydeoliveira/glassweave](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fglassweave/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/glassweave` · **Skill:** `npx skills add raydeoliveira/glassweave`
 
 Eye-tracked glasses-free 3D CLI and stdio MCP server for Samsung Odyssey 3D, Acer SpatialLabs, ASUS Spatial Vision, and Lenovo ThinkVision 27 3D. The stripped macOS `arm64` binary is ~940 KB with zero external runtime dependencies; the Linux `x86_64` build is ~60 MB (Swift runtime included), needs glibc 2.35+ and libcurl 4, and has every command except the Metal-only `weave`. The four display descriptors are clean-room placeholders: none has been tested on the physical monitor.
+
+## Try in 10 Seconds (Zero Hardware Needed)
+
+```sh
+brew install raydeoliveira/tap/glassweave
+glassweave probe --fixture samsung-odyssey-3d --json
+glassweave calibrate --vendor samsung --json
+```
+
+Inspects the Odyssey 3D optical descriptor and computes deterministic lenticular pitch/slant calibration JSON locally with zero attached hardware. To keep the examples handy, star [GlassWeave on GitHub](https://github.com/raydeoliveira/glassweave).
 
 ## What It Does and Does Not Do
 
@@ -102,6 +114,6 @@ Run `glassweave` or `glassweave --help` for human CLI usage (`--help --json` wra
 
 ## License & Security
 
-- Binaries: [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) (Commercial Free Core + Polar.sh Pro; the private source also builds an open-source edition with `-DOSS_EDITION`)
+- Binaries: [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) (Commercial Free Core + Polar.sh Pro, or MIT-ready open-source build with `-DOSS_EDITION`)
 - This repository's documentation, packaging manifests, Dockerfile and skill files: [MIT License](LICENSE)
 - Security policy: [SECURITY.md](SECURITY.md)
