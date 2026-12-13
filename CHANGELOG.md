@@ -2,6 +2,11 @@
 
 All notable changes to GlassWeave are documented in this file.
 
+## [0.2.2] - 2026-12-13
+
+### Changed
+- Upgraded `glassweave mcp` to `protocolVersion: "2025-03-26"`, added full MCP `annotations` (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) and `additionalProperties: false` across all 6 tools, documented every parameter, enriched tool descriptions with Free-Core/Pro and macOS-only `weave` disclosures, and covered the `STW-040` nil render-port hint in unit tests.
+
 ## [0.2.1] - 2026-12-07
 
 ### Added

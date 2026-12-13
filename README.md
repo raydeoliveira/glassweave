@@ -35,7 +35,7 @@ brew install raydeoliveira/tap/glassweave
 glassweave probe --fixture samsung-odyssey-3d --json
 ```
 
-The release page provides the macOS and Linux archives, the MCP bundle and SHA-256 checksums. [Version 0.2.1 downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.1)
+The release page provides the macOS and Linux archives, the MCP bundle and SHA-256 checksums. [Version 0.2.2 downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.2)
 
 ### Linux (x86_64)
 
@@ -43,11 +43,11 @@ The Linux build needs glibc 2.35 or later (Ubuntu 22.04+, Debian 12+) and libcur
 
 ```sh
 sudo apt-get install -y libcurl4   # Debian and Ubuntu
-curl -fLO https://github.com/raydeoliveira/glassweave/releases/download/v0.2.1/glassweave-0.2.1-linux-x86_64.tar.gz
-curl -fLO https://github.com/raydeoliveira/glassweave/releases/download/v0.2.1/SHA256SUMS.txt
+curl -fLO https://github.com/raydeoliveira/glassweave/releases/download/v0.2.2/glassweave-0.2.2-linux-x86_64.tar.gz
+curl -fLO https://github.com/raydeoliveira/glassweave/releases/download/v0.2.2/SHA256SUMS.txt
 sha256sum --ignore-missing -c SHA256SUMS.txt
-tar -xzf glassweave-0.2.1-linux-x86_64.tar.gz
-sudo install -m 0755 glassweave-0.2.1-linux-x86_64/glassweave /usr/local/bin/glassweave
+tar -xzf glassweave-0.2.2-linux-x86_64.tar.gz
+sudo install -m 0755 glassweave-0.2.2-linux-x86_64/glassweave /usr/local/bin/glassweave
 ```
 
 To run the MCP server in a container, build the repository's [Dockerfile](https://github.com/raydeoliveira/glassweave/blob/main/Dockerfile) with `docker build --platform linux/amd64 -t glassweave .` and start it with `docker run -i --rm glassweave`. It runs `glassweave mcp` as user `nobody` in `debian:bookworm-slim`, with no access to host displays or cameras.
@@ -69,7 +69,7 @@ npx skills add raydeoliveira/glassweave
 
 ```bash
 $ glassweave --version
-glassweave 0.2.1 (commercial, arm64)
+glassweave 0.2.2 (commercial, arm64)
 
 $ glassweave probe --fixture samsung-odyssey-3d --json
 {"data":{"cameras":[{"id":"sim-uvc-0","is_external":true,"name":"Simulated UVC Eye Tracker (fixture:samsung-odyssey-3d)"}],"display_identity":{"manufacturer_code":"samsung","monitor_name":"Odyssey 3D G90XF","product_id_hex":"7412","vendor_id_hex":"4c2d"},"displays":[{"lens_mode":"2d","model":"Odyssey 3D G90XF","product_id_hex":"7412","vendor":"samsung","vendor_id_hex":"4c2d"}]},"error":null,"ok":true,"schema_version":1}

@@ -25,7 +25,7 @@ Glasses-free 3D displays (Samsung Odyssey 3D, Acer SpatialLabs, ASUS Spatial Vis
 - **4-Vendor 2D/3D Lens Switcher (`switch`)**: VESA DDC/CI (`0x37`, `0x6E`/`0x6F`, `0x51`) and USB-HID lens switching with atomic symlink-guarded snapshots, readback verification, rollback retried up to 3 times, non-TTY `--yes` guard, a timed auto-revert at a TTY (`SIGINT`/`SIGTERM`/`SIGHUP`/`SIGQUIT` handled), and `restore` for scripts and agents.
 - **Eye-Tracked GPU Lenticular Weaver (`weave`)**: Runtime-compiled Metal compute kernels for slanted RGB/BGR subpixel `lenticular` (with live $\Delta\phi$ eye-tracking phase compensation), `row-interlaced`, `col-interlaced`, `checkerboard`, `full-sbs`, `half-sbs`, `tab`, and `dubois-anaglyph`, plus `shaders/lenticular.glsl` and `shaders/lenticular.wgsl`.
 - **UVC Eye Tracking & Calibration (`track`, `calibrate`)**: Live macOS `AVFoundation` + `Vision` pupil projection, `--eye-coords` JSON/CSV/JSONL, `GLASSWEAVE_UVC_TRACE` deterministic trace playback with lost-face hold/fade, and synthetic/frame optical sweep calibration.
-- **Native AI-Agent MCP Server (`glassweave mcp`)**: Stdio JSON-RPC 2.0 (`2024-11-05`) with `--describe`, `--json`, `--from-json -` UNIX piping, `restore_lens_mode`, and safe `dry_run: true` defaults.
+- **Native AI-Agent MCP Server (`glassweave mcp`)**: Stdio JSON-RPC 2.0 (`2025-03-26`) with `--describe`, `--json`, `--from-json -` UNIX piping, `restore_lens_mode`, and safe `dry_run: true` defaults.
 
 ### Requirements & Honest Limits
 - **OS & Hardware**: macOS 14.0+ (`arm64`) with Metal GPU; `#if os(Linux)` adapters (`/dev/i2c-*`, `/dev/hidraw*`, V4L2) and GLSL/WGSL compute shaders included for Linux/SteamOS builds.

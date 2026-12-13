@@ -13,7 +13,7 @@ description: >-
 
 ## Install & Discovery
 
-The v0.2.1 CLI and MCP bundle run on Apple Silicon with macOS 14+ (~940 KB) and on x86_64 Linux with glibc 2.35+ and libcurl 4 (~60 MB; every command except the Metal-only `weave` runs on Linux, and DDC/CI/HID use `/dev/i2c-*` and `/dev/hidraw*`). Physical lens controls depend on the monitor and its firmware. [Release downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.1)
+The v0.2.2 CLI and MCP bundle run on Apple Silicon with macOS 14+ (~940 KB) and on x86_64 Linux with glibc 2.35+ and libcurl 4 (~60 MB; every command except the Metal-only `weave` runs on Linux, and DDC/CI/HID use `/dev/i2c-*` and `/dev/hidraw*`). Physical lens controls depend on the monitor and its firmware. [Release downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.2)
 
 ```bash
 brew install raydeoliveira/tap/glassweave
@@ -59,7 +59,7 @@ On a real monitor the four built-in descriptors are unverified (`vendors --json`
   ```
 
 ## Native MCP Mode
-Run `glassweave mcp` over stdio (JSON-RPC 2.0, `protocolVersion: 2024-11-05`, batches accepted) to invoke `probe_lenticular_displays`, `list_vendor_profiles`, `solve_lenticular_calibration`, `switch_lens_mode`, `restore_lens_mode` and `weave_lenticular_frame`. The last three default to `dry_run: true`.
+Run `glassweave mcp` over stdio (JSON-RPC 2.0, `protocolVersion: 2025-03-26`, batches accepted) to invoke `probe_lenticular_displays`, `list_vendor_profiles`, `solve_lenticular_calibration`, `switch_lens_mode`, `restore_lens_mode` and `weave_lenticular_frame`. The last three default to `dry_run: true`.
 - `switch_lens_mode` arms no auto-revert. Call `restore_lens_mode` with the same `snapshot_dir` to return to 2D. Both default to the CLI's directory (`glassweave mcp --snapshot-dir`, else `~/.config/glassweave/snapshots`), so `glassweave restore` also undoes an MCP switch.
 - Live writes on an unverified descriptor need `allow_unverified: true` on both lens tools.
 - `weave_lenticular_frame` replaces an existing file only with `overwrite: true`. `zone_pitch_mm` (default 63) sets the eye-tracked phase scale for it and for `solve_lenticular_calibration`.
