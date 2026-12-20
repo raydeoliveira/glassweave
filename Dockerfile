@@ -1,6 +1,6 @@
 FROM debian:bookworm-slim
-ARG GLASSWEAVE_VERSION=0.2.3
-ARG GLASSWEAVE_LINUX_SHA256=9ff5ec5242699bdae29e4d6889d36b7cf864e63a51f5828651850fff0a594df9
+ARG GLASSWEAVE_VERSION=0.2.4
+ARG GLASSWEAVE_LINUX_SHA256=e201cd8491c3dde441db29d21851b15deca2d171002ae091bbb1b027dd4597c9
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl libcurl4 \
     && curl -fsSL "https://github.com/raydeoliveira/glassweave/releases/download/v${GLASSWEAVE_VERSION}/glassweave-${GLASSWEAVE_VERSION}-linux-x86_64.tar.gz" -o /tmp/glassweave.tar.gz \

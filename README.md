@@ -6,7 +6,7 @@ GlassWeave prepares stereo images for 3D displays on Apple Silicon Macs and simu
 
 ## Test your 3D display without installing anything
 
-[Open the stereo test in your browser](https://raydeoliveira.github.io/glassweave/) or [download the offline copy](https://github.com/raydeoliveira/glassweave/releases/download/v0.2.3/stereo-check.html). The same file comes with GlassWeave in the [examples folder](examples/stereo-check.html). The page draws a test pattern locally. It has no access to your files or display controls.
+[Open the stereo test in your browser](https://raydeoliveira.github.io/glassweave/) or [download the offline copy](https://github.com/raydeoliveira/glassweave/releases/download/v0.2.4/stereo-check.html). The same file comes with GlassWeave in the [examples folder](examples/stereo-check.html). The page draws a test pattern locally. It has no access to your files or display controls.
 
 [![Full-SBS test chart with a green L, an orange R and matching alignment circles](examples/full-sbs.png)](examples/full-sbs.png)
 
@@ -77,7 +77,7 @@ brew install raydeoliveira/tap/glassweave
 glassweave probe --fixture samsung-odyssey-3d --json
 ```
 
-The release page provides the macOS and Linux archives, the MCP bundle and SHA-256 checksums. The Mac binary uses an ad hoc signature and has no Apple notarization. [Version 0.2.3 downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.3)
+The release page provides the macOS and Linux archives, the MCP bundle and SHA-256 checksums. The Mac binary uses an ad hoc signature and has no Apple notarization. [Version 0.2.4 downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.4)
 
 ### Linux (x86_64)
 
@@ -85,11 +85,11 @@ The Linux build needs glibc 2.35 or later (Ubuntu 22.04+, Debian 12+) and libcur
 
 ```sh
 sudo apt-get install -y libcurl4   # Debian and Ubuntu
-curl -fLO https://github.com/raydeoliveira/glassweave/releases/download/v0.2.3/glassweave-0.2.3-linux-x86_64.tar.gz
-curl -fLO https://github.com/raydeoliveira/glassweave/releases/download/v0.2.3/SHA256SUMS.txt
+curl -fLO https://github.com/raydeoliveira/glassweave/releases/download/v0.2.4/glassweave-0.2.4-linux-x86_64.tar.gz
+curl -fLO https://github.com/raydeoliveira/glassweave/releases/download/v0.2.4/SHA256SUMS.txt
 sha256sum --ignore-missing -c SHA256SUMS.txt
-tar -xzf glassweave-0.2.3-linux-x86_64.tar.gz
-sudo install -m 0755 glassweave-0.2.3-linux-x86_64/glassweave /usr/local/bin/glassweave
+tar -xzf glassweave-0.2.4-linux-x86_64.tar.gz
+sudo install -m 0755 glassweave-0.2.4-linux-x86_64/glassweave /usr/local/bin/glassweave
 ```
 
 To run the MCP server in a container, build the repository's [Dockerfile](https://github.com/raydeoliveira/glassweave/blob/main/Dockerfile) with `docker build --platform linux/amd64 -t glassweave .` and start it with `docker run -i --rm glassweave`. It runs `glassweave mcp` as user `nobody` in `debian:bookworm-slim`, with no access to host displays or cameras.
@@ -111,7 +111,7 @@ npx skills add raydeoliveira/glassweave
 
 ```bash
 $ glassweave --version
-glassweave 0.2.3 (commercial, arm64)
+glassweave 0.2.4 (commercial, arm64)
 
 $ glassweave probe --fixture samsung-odyssey-3d --json
 {"data":{"cameras":[{"id":"sim-uvc-0","is_external":true,"name":"Simulated UVC Eye Tracker (fixture:samsung-odyssey-3d)"}],"display_identity":{"manufacturer_code":"samsung","monitor_name":"Odyssey 3D G90XF","product_id_hex":"7412","vendor_id_hex":"4c2d"},"displays":[{"lens_mode":"2d","model":"Odyssey 3D G90XF","product_id_hex":"7412","vendor":"samsung","vendor_id_hex":"4c2d"}]},"error":null,"ok":true,"schema_version":1}

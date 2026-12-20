@@ -13,7 +13,7 @@ description: >-
 
 ## Install & Discovery
 
-The v0.2.3 CLI and MCP bundle run on Apple Silicon with macOS 14+. The x86_64 Linux CLI needs glibc 2.35+ and libcurl 4. It supports every command except the Metal-only `weave`. DDC/CI and HID use `/dev/i2c-*` and `/dev/hidraw*` on Linux. Physical lens controls depend on the monitor and its firmware. [Release downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.3)
+The v0.2.4 CLI and MCP bundle run on Apple Silicon with macOS 14+. The x86_64 Linux CLI needs glibc 2.35+ and libcurl 4. It supports every command except the Metal-only `weave`. DDC/CI and HID use `/dev/i2c-*` and `/dev/hidraw*` on Linux. Physical lens controls depend on the monitor and its firmware. [Release downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.4)
 
 ```bash
 brew install raydeoliveira/tap/glassweave
