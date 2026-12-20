@@ -2,7 +2,7 @@
 
 GlassWeave prepares stereo images for 3D displays on Apple Silicon Macs and simulates lens switching on macOS and Linux. Check eye order and image shape in a browser before connecting hardware.
 
-[简体中文](docs/start.md#zh-cn) · [Español](docs/start.md#es) · [Português (Brasil)](docs/start.md#pt-br) · [Français](docs/start.md#fr) · [日本語](docs/start.md#ja) · [Deutsch](docs/start.md#de) · [Русский](docs/start.md#ru) · [한국어](docs/start.md#ko) · [العربية](docs/start.md#ar)
+[如何测试 3D 显示器](docs/start.md#zh-cn) · [Cómo probar una pantalla 3D](docs/start.md#es) · [Como testar uma tela 3D](docs/start.md#pt-br) · [Comment tester un écran 3D](docs/start.md#fr) · [3D ディスプレイのテスト方法](docs/start.md#ja) · [3D-Bildschirm testen](docs/start.md#de) · [Как проверить 3D-монитор](docs/start.md#ru) · [3D 모니터 테스트 방법](docs/start.md#ko) · [اختبار شاشة ثلاثية الأبعاد](docs/start.md#ar)
 
 ## Test your 3D display without installing anything
 
