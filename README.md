@@ -6,7 +6,7 @@ GlassWeave prepares stereo images for 3D displays on Apple Silicon Macs and simu
 
 ## Test your 3D display without installing anything
 
-[Download the offline stereo check](https://github.com/raydeoliveira/glassweave/releases/download/v0.2.3/stereo-check.html) and open the saved HTML file in a browser. You can also use the [copy in the examples folder](examples/stereo-check.html). The page draws a test pattern locally. It has no access to your files or display controls.
+[Open the stereo test in your browser](https://raydeoliveira.github.io/glassweave/) or [download the offline copy](https://github.com/raydeoliveira/glassweave/releases/download/v0.2.3/stereo-check.html). The same file comes with GlassWeave in the [examples folder](examples/stereo-check.html). The page draws a test pattern locally. It has no access to your files or display controls.
 
 [![Full-SBS test chart with a green L, an orange R and matching alignment circles](examples/full-sbs.png)](examples/full-sbs.png)
 

@@ -6,6 +6,8 @@
 
 ## 简体中文
 
+[在浏览器中测试 3D 显示效果](https://raydeoliveira.github.io/glassweave/)
+
 [XREAL One 系列](https://tutorials.xreal.com/zh-CN/docs/glasses/one-series/osd/3d-mode/)的全宽左右模式对应 Full SBS，半宽左右模式对应 Half SBS。
 
 [下载立体测试页](../examples/stereo-check.html)，点击 GitHub 的下载原始文件按钮，在浏览器中打开保存的 HTML。选择与眼镜或投影仪相同的 3D 格式。也可以直接下载 [Full SBS 测试图](../examples/full-sbs.png)。
@@ -21,6 +23,8 @@ glassweave probe --fixture samsung-odyssey-3d --json
 
 ## Español
 
+[Abrir la prueba 3D en el navegador](https://raydeoliveira.github.io/glassweave/)
+
 [Descarga la prueba 3D](../examples/stereo-check.html) con **Download raw file** y abre el HTML en el navegador. Elige el mismo formato en la pantalla y en la página. También puedes usar la [imagen Full SBS](../examples/full-sbs.png).
 
 ```sh
@@ -33,6 +37,8 @@ En modo 3D, el ojo izquierdo debe ver la L y el derecho la R. Si el círculo se 
 <a id="pt-br"></a>
 
 ## Português (Brasil)
+
+[Abrir o teste 3D no navegador](https://raydeoliveira.github.io/glassweave/)
 
 O [manual da Epson para o PowerLite Home Cinema 750HD](https://files.support.epson.com/htmldocs/plhc750/plhc750ug7/source/product_info/concepts/projector_features_plhc750hd.html) indica os formatos lado a lado e superior e inferior. Confira a resolução e a frequência aceitas pelo projetor.
 
@@ -49,6 +55,8 @@ No modo 3D, o olho esquerdo deve ver L e o direito, R. Se o círculo parecer ova
 
 ## Français
 
+[Ouvrir le test 3D dans le navigateur](https://raydeoliveira.github.io/glassweave/)
+
 [Téléchargez le test 3D](../examples/stereo-check.html) avec **Download raw file** et ouvrez le fichier HTML dans votre navigateur. Choisissez le même format sur la page et sur l’écran. Vous pouvez aussi utiliser [la mire Full SBS](../examples/full-sbs.png).
 
 ```sh
@@ -61,6 +69,8 @@ En mode 3D, l’œil gauche doit voir le L et le droit le R. Si le cercle paraî
 <a id="ja"></a>
 
 ## 日本語
+
+[ブラウザーで3D表示をテストする](https://raydeoliveira.github.io/glassweave/)
 
 [3D テストページ](../examples/stereo-check.html)を **Download raw file** で保存し、ブラウザーで開きます。機器と同じ 3D 形式を選び、機器側で 3D 表示を有効にします。片目ずつ閉じて、左目で L、右目で R が見えることを確認してください。円が楕円に見えたら、表示形式と縦横比を確認します。
 
@@ -75,6 +85,8 @@ Apple シリコン搭載の Mac または x86_64 Linux で Homebrew を使う例
 
 ## Deutsch
 
+[3D-Test im Browser öffnen](https://raydeoliveira.github.io/glassweave/)
+
 Speichere die [3D-Testseite](../examples/stereo-check.html) mit **Download raw file** und öffne sie im Browser. Wähle auf der Seite und am Gerät dasselbe 3D-Format. Schalte am Gerät den 3D-Modus ein. Decke jeweils ein Auge ab. Links solltest du L sehen, rechts R. Wirkt der Kreis oval, prüfe Format und Seitenverhältnis.
 
 ```sh
@@ -87,6 +99,8 @@ Die Befehle verwenden Homebrew auf einem Mac mit Apple-Chip oder unter Linux x86
 <a id="ru"></a>
 
 ## Русский
+
+[Открыть 3D-тест в браузере](https://raydeoliveira.github.io/glassweave/)
 
 Сохраните [страницу проверки 3D](../examples/stereo-check.html) кнопкой **Download raw file** и откройте файл в браузере. Выберите одинаковый формат на странице и на устройстве. Включите режим 3D на устройстве. Поочерёдно закрывайте глаза. Левым глазом должна быть видна буква L, правым — R. Если круг выглядит овальным, проверьте формат и пропорции изображения.
 
@@ -101,6 +115,8 @@ glassweave probe --fixture samsung-odyssey-3d --json
 
 ## 한국어
 
+[브라우저에서 3D 표시 테스트하기](https://raydeoliveira.github.io/glassweave/)
+
 **Download raw file** 버튼으로 [3D 테스트 페이지](../examples/stereo-check.html)를 저장하고 브라우저에서 여세요. 페이지와 기기에서 같은 3D 형식을 선택한 뒤 기기의 3D 모드를 켜세요. 한쪽 눈씩 감았을 때 왼쪽 눈에는 L, 오른쪽 눈에는 R이 보여야 합니다. 원이 타원으로 보이면 형식과 화면 비율을 확인하세요.
 
 ```sh
@@ -113,6 +129,8 @@ Apple Silicon Mac 또는 x86_64 Linux에서 Homebrew를 사용하는 예입니�
 <a id="ar"></a>
 
 ## العربية
+
+[فتح اختبار العرض ثلاثي الأبعاد في المتصفح](https://raydeoliveira.github.io/glassweave/)
 
 يدعم جهاز العرض [Epson EH-TW7100](https://www.epson-middleeast.com/en/projectors/home/entertainment/eh-tw7100-with-hc-lamp-warranty-v11h959040) صورتين متجاورتين أو إحداهما فوق الأخرى. تأكد من أن دقة الإشارة ومعدل التحديث يتوافقان مع دليل الجهاز.
 
