@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- Purpose: Offline stereo format and eye-order test. Key API: draw(), chart().
+     Invariant: The browser draws only synthetic patterns. No device control or network access. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>GlassWeave · Stereo check</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1240px;padding:0 clamp(16px,4vw,58px) 40px;background:#101419;color:#f0f3f7;
+ font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
+header,.bar,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid #354047}
+strong{font-size:18px;letter-spacing:-.5px}
+i{display:inline-block;vertical-align:middle;width:21px;height:21px;border-radius:50%;border:3px solid #7ee9cb;
+ box-shadow:8px 0 0 -3px #101419,8px 0 #ffb879;margin-inline-end:16px}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:28px 0 10px}
+p{margin:0;color:#bdc9d4;max-width:82ch}
+nav{margin:22px 0 14px;align-items:end;gap:16px}
+label{display:grid;gap:6px;font-size:14px;color:#c1cad4}
+button,select{font:600 15px system-ui;color:#f2f5fa;background:#1a222b;border:1px solid #46515c;padding:10px 14px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{border-color:#7ee9cb}
+input{width:18px;height:18px;accent-color:#7ee9cb}
+#reverse{display:flex;align-items:center;cursor:pointer;padding-bottom:10px}
+#save{background:#7ee9cb;color:#0a2420;border-color:transparent}
+figure{margin:0;background:#06080a;border-radius:10px;border:1px solid #34404d;overflow:hidden}
+canvas{display:block;width:100%;max-height:49vh;object-fit:contain}
+canvas:fullscreen{max-height:none;background:black}
+.bar{padding:14px 0}
+output{font:15px ui-monospace,monospace;color:#91e0cb}
+aside{padding:14px 0 0;border-top:1px solid #354047}
+aside p+p{margin-top:6px;font-size:14px}
+[dir=rtl] h1{letter-spacing:normal}
+@media(max-width:620px){nav{gap:12px}label{flex:auto}#reverse{padding:6px 0}.actions{width:100%}.actions button{flex:auto}}
+</style>
+</head>
+<body>
+<header><strong dir="ltr"><i></i>GlassWeave</strong><select id="language" aria-label="Language"></select></header>
+<main>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<nav>
+<label><span id="format"></span><select id="layout" dir="ltr">
+<option value="full-sbs">Full SBS</option><option value="half-sbs">Half SBS</option>
+<option value="tab">Full TAB</option><option value="half-tab">Half TAB</option>
+<option value="row-interlaced">Row interlaced</option>
+</select></label>
+<label><span id="eye"></span><select id="size" dir="ltr">
+<option value="1920">1920 × 1080</option><option value="1280">1280 × 720</option>
+<option value="2560">2560 × 1440</option><option value="3840">3840 × 2160</option>
+</select></label>
+<label id="reverse"><input type="checkbox" id="swap"><span id="order"></span></label>
+</nav>
+<figure><canvas id="screen" dir="ltr" role="img" aria-label="L / R"></canvas></figure>
+<div class="bar"><output id="dimensions" dir="ltr"></output>
+<div class="actions"><button id="full" hidden></button><button id="save"></button></div></div>
+<aside><p id="check"></p><p id="note"></p><p id="error" role="alert"></p></aside>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const view=el('screen'),layout=el('layout'),size=el('size'),swap=el('swap'),lang=el('language');
+const fields=['title','intro','format','eye','order','full','save','check','note'];
+const words={
+en:['English','Stereo display check','Match the format to your display’s 3D mode. Use the display controls to turn it on.',
+'Format','Size per eye before packing','Swap eyes','Full screen','Save PNG',
+'Close one eye at a time. The left eye should see L and the right eye R. If reversed, swap eyes. A squashed circle means the format or aspect ratio is wrong.',
+'For alternating rows, view the PNG at 1:1 on the panel. Scaling can mix the eyes. This page works offline and never changes display settings.','Action unavailable. Try another browser.'],
+'zh-CN':['简体中文','立体显示测试','选择与显示器 3D 模式相符的格式，再用设备上的按键开启该模式。',
+'画面格式','合并前的单眼分辨率','左右眼互换','全屏','保存 PNG',
+'轮流闭上一只眼。左眼应看到 L，右眼应看到 R。如果相反，请互换左右眼。如果圆形变成椭圆，请检查画面格式和宽高比。',
+'使用逐行交错格式时，请按 1:1 像素显示 PNG。缩放可能导致串扰。本页可离线使用，不会更改显示设置。','操作失败，请尝试其他浏览器。'],
+es:['Español','Prueba de pantalla 3D','Elige el formato que corresponde al modo 3D de la pantalla y activa ese modo en el dispositivo.',
+'Formato','Resolución original por ojo','Intercambiar ojos','Pantalla completa','Guardar PNG',
+'Cierra un ojo y luego el otro. El izquierdo debe ver la L y el derecho la R. Si están invertidos, intercámbialos. Si el círculo se ve ovalado, revisa el formato y la relación de aspecto.',
+'Para filas entrelazadas, muestra el PNG a escala 1:1. Cambiar la escala puede mezclar las imágenes. La página funciona sin conexión y no modifica la pantalla.','Prueba con otro navegador.'],
+'pt-BR':['Português (Brasil)','Teste de tela 3D','Escolha o formato correspondente ao modo 3D da tela e ative esse modo no aparelho.',
+'Formato','Resolução original por olho','Inverter olhos','Tela cheia','Salvar PNG',
+'Feche um olho de cada vez. O esquerdo deve ver a letra L e o direito, a letra R. Se estiverem trocadas, inverta os olhos. Se o círculo parecer oval, confira o formato e a proporção da imagem.',
+'Para linhas intercaladas, exiba o PNG em escala 1:1. Redimensionar pode misturar as imagens. A página funciona offline e não altera os ajustes da tela.','Tente usar outro navegador.'],
+fr:['Français','Test d’affichage 3D','Choisissez le format qui correspond au mode 3D de votre écran. Activez ce mode sur l’appareil.',
+'Format','Résolution initiale par œil','Inverser les yeux','Plein écran','Enregistrer le PNG',
+'Fermez un œil à la fois. L’œil gauche doit voir le L et le droit le R. Si les lettres sont inversées, inversez les yeux. Si le cercle paraît ovale, vérifiez le format et les proportions.',
+'En mode entrelacé, affichez le PNG à l’échelle 1:1 pour éviter de mélanger les lignes. Cette page fonctionne hors ligne et ne modifie aucun réglage.','Essayez un autre navigateur.'],
+de:['Deutsch','3D-Anzeige prüfen','Wähle das passende Format und aktiviere den entsprechenden 3D-Modus am Gerät.',
+'Format','Ausgangsauflösung pro Auge','Augen tauschen','Vollbild','PNG speichern',
+'Schließe abwechselnd ein Auge. Links sollte L erscheinen, rechts R. Falls es umgekehrt ist, tausche die Augen. Wirkt der Kreis oval, prüfe Format und Seitenverhältnis.',
+'Bei Zeilenverschachtelung das PNG im Maßstab 1:1 anzeigen. Skalieren kann die Zeilen vermischen. Diese Seite funktioniert offline und ändert keine Anzeigeeinstellungen.','Versuche es mit einem anderen Browser.'],
+ru:['Русский','Проверка стереоизображения','Выберите формат, соответствующий режиму 3D на экране. Включите этот режим на устройстве.',
+'Формат','Исходное разрешение для каждого глаза','Поменять глаза местами','Во весь экран','Сохранить PNG',
+'Поочерёдно закройте каждый глаз. Левый должен видеть L, правый — R. Если наоборот, поменяйте глаза местами. Если круг выглядит овальным, проверьте формат и соотношение сторон.',
+'В чересстрочном режиме откройте PNG в масштабе 1:1, чтобы строки не смешивались. Страница работает без сети и не меняет настройки экрана.','Попробуйте другой браузер.'],
+ja:['日本語','3D表示テスト','ディスプレイの3Dモードに合う形式を選び、機器側でそのモードを有効にしてください。',
+'表示形式','合成前の片目あたりの解像度','左右を入れ替える','全画面','PNGを保存',
+'片目ずつ閉じて、左目で L、右目で R が見えるか確認します。逆なら左右を入れ替えます。円が楕円に見える場合は、形式と縦横比を確認してください。',
+'ラインインターレースでは PNG を等倍で表示してください。拡大縮小すると左右の映像が混ざる場合があります。このページはオフラインで動作し、画面設定は変更しません。','別のブラウザをお試しください。'],
+ko:['한국어','3D 화면 테스트','화면의 3D 모드에 맞는 형식을 선택한 후 기기에서 해당 모드를 켜세요.',
+'형식','합치기 전 한쪽 눈의 해상도','좌우 바꾸기','전체 화면','PNG 저장',
+'한쪽 눈씩 감아 보세요. 왼쪽 눈에는 L, 오른쪽 눈에는 R이 보여야 합니다. 반대로 보이면 좌우를 바꾸세요. 원이 타원으로 보이면 형식과 화면 비율을 확인하세요.',
+'행 인터레이스 모드에서는 PNG를 1:1로 표시하세요. 크기를 바꾸면 두 영상이 섞일 수 있습니다. 이 페이지는 오프라인에서 작동하며 화면 설정을 변경하지 않습니다.','다른 브라우저를 사용해 보세요.'],
+ar:['العربية','اختبار العرض ثلاثي الأبعاد','اختر التنسيق المطابق لوضع العرض ثلاثي الأبعاد في شاشتك ثم فعّل هذا الوضع من الجهاز.',
+'التنسيق','دقة كل عين قبل الدمج','تبديل العينين','ملء الشاشة','حفظ صورة PNG',
+'أغلق كل عين على حدة. يجب أن ترى الحرف L بالعين اليسرى والحرف R بالعين اليمنى. إذا انعكس الحرفان فبدّل العينين. إذا بدت الدائرة بيضاوية فتحقق من التنسيق ونسبة الأبعاد.',
+'عند استخدام الصفوف المتداخلة اعرض صورة PNG بحجمها الأصلي لتجنب اختلاط الصورتين. تعمل الصفحة دون اتصال ولا تغيّر إعدادات الشاشة.','جرّب متصفحًا آخر.']
+};
+const rows=['Alternating rows','逐行交错','Filas entrelazadas','Linhas intercaladas','Lignes entrelacées','Zeilenverschachtelung',
+'Чередование строк','ラインインターレース','행 인터레이스','صفوف متداخلة'];
+function translate(){
+  const k=lang.value;
+  document.documentElement.lang=k;
+  document.documentElement.dir=k==='ar'?'rtl':'ltr';
+  fields.forEach((id,i)=>el(id).textContent=words[k][i+1]);
+  layout.options[4].textContent=rows[lang.selectedIndex];
+  document.title='GlassWeave · '+words[k][1];
+  el('error').textContent='';
+}
+// Draw in per-eye coordinates. The corner brackets show clipping, the common ring shows aspect errors.
+function chart(ctx,right){
+  ctx.fillStyle='#0c1821';ctx.fillRect(0,0,1920,1080);
+  ctx.lineWidth=2;ctx.strokeStyle='#243441';ctx.beginPath();
+  for(let x=0;x<=1920;x+=120){ctx.moveTo(x,0);ctx.lineTo(x,1080)}
+  for(let y=60;y<=1080;y+=120){ctx.moveTo(0,y);ctx.lineTo(1920,y)}
+  ctx.stroke();
+  ctx.fillStyle='#e5eef7';
+  for(const x of [28,1892])for(const y of [28,1052]){
+    ctx.fillRect(x,y,x<960?84:-84,y<540?8:-8);ctx.fillRect(x,y,x<960?8:-8,y<540?84:-84)
+  }
+  for(const r of [320,360]){
+    ctx.lineWidth=r===320?9:2;ctx.strokeStyle=r===320?'#e5eef7':'#628095';
+    ctx.beginPath();ctx.arc(960,540,r,0,Math.PI*2);ctx.stroke()
+  }
+  ctx.fillStyle='#e5eef7';ctx.fillRect(906,536,108,8);ctx.fillRect(956,486,8,108);
+  ctx.fillStyle=right?'#ffb879':'#7ee9cb';
+  ctx.font='bold 210px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(right?'R':'L',right?1510:410,540);
+  for(let i=0;i<9;i++){
+    ctx.fillStyle='hsl(0 0% '+(i*12.5)+'%)';ctx.fillRect(600+i*80,964,80,42)
+  }
+}
+function draw(){
+  const w=Number(size.value),h=w*9/16,f=layout.value;
+  view.width=f==='full-sbs'?2*w:w;view.height=f==='tab'?2*h:h;
+  const ctx=view.getContext('2d',{alpha:false});
+  const ew=f==='half-sbs'?w/2:w,eh=f==='half-tab'?h/2:h;
+  for(let i=0;i<2;i++){
+    ctx.save();
+    if(f==='row-interlaced'){
+      ctx.beginPath();for(let y=i;y<h;y+=2)ctx.rect(0,y,w,1);ctx.clip()
+    }else if(i)ctx.translate(f.endsWith('sbs')?ew:0,f.endsWith('tab')?eh:0);
+    ctx.scale(ew/1920,eh/1080);chart(ctx,Boolean(i)!==swap.checked);ctx.restore()
+  }
+  el('dimensions').textContent=view.width+' × '+view.height+'  ·  '+f;
+  el('error').textContent='';
+}
+function warn(){el('error').textContent=words[lang.value][10]}
+for(const k of Object.keys(words))lang.add(new Option(words[k][0],k));
+for(const tag of navigator.languages||[navigator.language]){
+  const k=Object.keys(words).find(k=>k.split('-')[0]===tag.split('-')[0]);if(k){lang.value=k;break}
+}
+lang.onchange=translate;
+for(const input of [layout,size,swap])input.onchange=draw;
+el('full').hidden=!document.fullscreenEnabled;
+el('full').onclick=()=>view.requestFullscreen().catch(warn);
+el('save').onclick=()=>{
+  const filename='glassweave-'+layout.value+'-'+view.width+'x'+view.height+(swap.checked?'-rl':'-lr')+'.png';
+  view.toBlob(blob=>{
+    if(!blob){warn();return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  })
+};
+translate();draw();
+</script>
+</body>
+</html>

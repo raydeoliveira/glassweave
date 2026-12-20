@@ -13,7 +13,7 @@ description: >-
 
 ## Install & Discovery
 
-The v0.2.2 CLI and MCP bundle run on Apple Silicon with macOS 14+ (~940 KB) and on x86_64 Linux with glibc 2.35+ and libcurl 4 (~60 MB; every command except the Metal-only `weave` runs on Linux, and DDC/CI/HID use `/dev/i2c-*` and `/dev/hidraw*`). Physical lens controls depend on the monitor and its firmware. [Release downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.2)
+The v0.2.3 CLI and MCP bundle run on Apple Silicon with macOS 14+. The x86_64 Linux CLI needs glibc 2.35+ and libcurl 4. It supports every command except the Metal-only `weave`. DDC/CI and HID use `/dev/i2c-*` and `/dev/hidraw*` on Linux. Physical lens controls depend on the monitor and its firmware. [Release downloads](https://github.com/raydeoliveira/glassweave/releases/tag/v0.2.3)
 
 ```bash
 brew install raydeoliveira/tap/glassweave
@@ -47,6 +47,7 @@ glassweave --describe
 On a real monitor the four built-in descriptors are unverified (`vendors --json` shows `verified: false`), so a live `switch` or `restore` exits `2` until the user agrees and you add `--allow-unverified` to both commands. Fixtures and `--sim` need no flag. A failed rollback reports `ROLLBACK_FAILED` (exit `1`); run step 4 again.
 
 ## Eye Tracking, Calibration & Lenticular Weaving
+- Confirm the packing format before rendering. `tab` stacks two full-height views. For a vertically compressed pair, use `half-tab` only when it appears in `glassweave --help` or the MCP tool schema. This option first shipped in 0.2.3. With 1920 × 1080 input in `half-tab`, a dry run to `full-sbs` should report 3840 × 1080. Rendering uses Metal on macOS. Output other than Dubois anaglyph requires Pro in the commercial edition.
 - Calibrate `lens_pitch`, `lens_slant` and `lens_phase` on a synthetic pair (`optimal_view_mm` is passed through from the vendor profile or `--optimal-view-mm`, not measured) and pipe into `weave`. Add `--dry-run` to check the input and output geometry first, and `--yes` to replace an existing `woven.png`:
   ```bash
   glassweave calibrate --vendor samsung --json \

@@ -2,6 +2,11 @@
 
 All notable changes to GlassWeave are documented in this file.
 
+## [0.2.3] - 2026-12-19
+
+- The macOS CLI and `weave_lenticular_frame` can read and write `half-tab` PNGs. Two 1920 × 1080 eyes occupy one 1920 × 1080 frame. Existing `tab` output keeps both eyes at full height. A dry run checks for uneven halves without writing a file. Half-TAB output follows the same Pro rules as TAB.
+- [Stereo check](examples/stereo-check.html) generates left/right test images in a browser without reading files, connecting to hardware or uploading data. The page works in ten languages. [Setup guides](docs/start.md) cover nine languages in addition to English.
+
 ## [0.2.2] - 2026-12-13
 
 ### Changed
