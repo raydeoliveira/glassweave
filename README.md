@@ -48,7 +48,11 @@ On an Apple Silicon Mac, download [half-tab.png](examples/half-tab.png) and chec
 glassweave weave --in-layout half-tab --input half-tab.png --out-layout full-sbs --output expanded.png --dry-run --json
 ```
 
-The dry run reports 3840 × 1080 and leaves the output path untouched. Writing Full SBS requires Pro. The red/cyan output above is free.
+The dry run reports 3840 × 1080 and leaves the output path untouched. The browser test and red/cyan export are free. To save a Full SBS image on an Apple Silicon Mac, get [GlassWeave Pro ($29 once)](https://buy.polar.sh/polar_cl_RVXA4XqANyC7aXm12WybluTFQ7u2cxvoClgln2MWxuk). Buying a key won’t add a 3D mode to your display.
+
+Have a key? Use the [current GitHub release](https://github.com/raydeoliveira/glassweave/releases/latest) and supply the key privately through `GLASSWEAVE_LICENSE_KEY`. Keep it out of prompts and shared configuration files.
+
+If you need all four tools, the [$49 Spatial bundle](https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74) includes EdidSmith, xrctl, DepthPipe and GlassWeave. The four individual keys cost $106. StereoWeave is sold separately.
 
 [Downloads](https://github.com/raydeoliveira/glassweave/releases) · [Agent setup](SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fglassweave/versions/latest)
 
