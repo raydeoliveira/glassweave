@@ -1,0 +1,46 @@
+# Publish the same standalone page that ships with GlassWeave.
+# Source: examples/stereo-check.html on the public main branch.
+# The Pages artifact contains only index.html.
+name: Stereo display check
+on:
+  push:
+    branches: [main]
+    paths: [examples/stereo-check.html, .github/workflows/stereo-check.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stereo-check-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'raydeoliveira/glassweave' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Copy the offline test
+        run: |
+          test -s examples/stereo-check.html
+          test ! -L examples/stereo-check.html
+          mkdir public
+          cp examples/stereo-check.html public/index.html
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: public
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: publish
