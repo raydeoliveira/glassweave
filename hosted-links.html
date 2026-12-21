@@ -1,0 +1,115 @@
+<!-- Offer installation help and export licensing only on the hosted page.
+     updateOffer() uses the checker's language selector.
+     Only known source labels and locales can reach the checkout. -->
+<style>
+#offer{margin-top:18px;padding-top:16px;border-top:1px solid #354047}
+#offer-note{font-size:15px}
+#offer .actions{margin-top:8px;gap:4px 20px}
+#offer a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;color:#7ee9cb;
+ text-wrap:balance;font-size:15px;font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
+#offer a:is(:hover,:focus-visible){color:#fff}
+#offer-buy{border:1px solid #46515c;border-radius:8px;padding:8px 12px;text-decoration:none}
+#offer-buy:is(:hover,:focus-visible){border-color:currentColor}
+</style>
+<footer id="offer">
+<p id="offer-note"></p>
+<div class="actions">
+<a id="offer-guide" rel="noreferrer"></a>
+<a id="offer-buy" rel="noreferrer"></a>
+</div>
+</footer>
+<script>
+(() => {
+  const labels = {
+    "en": {
+      "note": "Save this test pattern as a PNG for free. To export your own stereo images as Full SBS, use GlassWeave Pro on an Apple Silicon Mac with macOS 14 or later.",
+      "guide": "Free CLI instructions (English)",
+      "buy": "GlassWeave Pro · US$29 once"
+    },
+    "zh-CN": {
+      "note": "本页生成的测试图可以免费保存为 PNG。要将自己的立体图像导出为 Full SBS 格式，需要在搭载 Apple 芯片的 Mac（macOS 14 或更高版本）上使用 GlassWeave Pro。",
+      "guide": "免费 CLI 使用指南",
+      "buy": "GlassWeave Pro · 29 美元买断"
+    },
+    "es": {
+      "note": "Puedes guardar este patrón de prueba en PNG gratis. Para exportar tus propias imágenes estereoscópicas en Full SBS, usa GlassWeave Pro en un Mac con chip de Apple y macOS 14 o posterior.",
+      "guide": "Guía de la CLI gratuita",
+      "buy": "GlassWeave Pro · Pago único de 29 USD"
+    },
+    "pt-BR": {
+      "note": "Você pode salvar este padrão de teste em PNG de graça. Para exportar suas próprias imagens estereoscópicas em Full SBS, use o GlassWeave Pro em um Mac com chip da Apple e macOS 14 ou posterior.",
+      "guide": "Guia da CLI gratuita",
+      "buy": "GlassWeave Pro · US$ 29 uma única vez"
+    },
+    "fr": {
+      "note": "Vous pouvez enregistrer cette mire au format PNG gratuitement. Pour exporter vos propres images stéréoscopiques en Full SBS, utilisez GlassWeave Pro sur un Mac à puce Apple sous macOS 14 ou version ultérieure.",
+      "guide": "Guide de la CLI gratuite",
+      "buy": "GlassWeave Pro · 29 $ US en une fois"
+    },
+    "de": {
+      "note": "Du kannst dieses Testbild kostenlos als PNG speichern. Für den Export eigener Stereobilder als Full SBS brauchst du GlassWeave Pro auf einem Mac mit Apple-Chip und macOS 14 oder neuer.",
+      "guide": "Anleitung für die kostenlose CLI",
+      "buy": "GlassWeave Pro · einmalig 29 USD"
+    },
+    "ru": {
+      "note": "Тестовую картинку можно бесплатно сохранить в PNG. Для экспорта собственных стереоизображений в формате Full SBS нужен GlassWeave Pro на Mac с чипом Apple и macOS 14 или новее.",
+      "guide": "Инструкция к бесплатной версии CLI",
+      "buy": "GlassWeave Pro · 29 долларов США один раз"
+    },
+    "ja": {
+      "note": "このテストパターンは無料でPNGに保存できます。お手持ちの立体画像をFull SBS形式で書き出すには、Appleシリコン搭載Mac（macOS 14以降）でGlassWeave Proをお使いください。",
+      "guide": "無料版CLIの使い方",
+      "buy": "GlassWeave Pro · 29米ドル（買い切り）"
+    },
+    "ko": {
+      "note": "이 테스트 패턴은 무료로 PNG 파일로 저장할 수 있습니다. 직접 준비한 입체 이미지를 Full SBS 형식으로 내보내려면 Apple Silicon이 탑재된 Mac(macOS 14 이상)에서 GlassWeave Pro를 사용하세요.",
+      "guide": "무료 CLI 사용법",
+      "buy": "GlassWeave Pro · 미화 29달러 일시불"
+    },
+    "ar": {
+      "note": "يمكنك حفظ نمط الاختبار هذا مجانًا بصيغة PNG. لتصدير صورك المجسّمة بصيغة Full SBS، استخدم GlassWeave Pro على جهاز Mac بشريحة Apple ونظام macOS 14 أو أحدث.",
+      "guide": "دليل استخدام أداة سطر الأوامر المجانية",
+      "buy": "GlassWeave Pro · 29 دولارًا أمريكيًا لمرة واحدة"
+    }
+  };
+  const sources = ["website", "google", "bing", "duckduckgo", "baidu", "yandex", "naver", "yahoo", "brave", "chatgpt", "perplexity", "softonic", "freesoft100", "videohelp", "majorgeeks", "impress", "solution_directory", "glama", "github", "uptodown", "search", "directory", "scoop", "homelab", "awesome_mac", "homebrew", "hardware", "dxzone", "slunecnice", "programosy", "hackaday"];
+  function channel() {
+    const tags = new URLSearchParams(location.search).getAll('src');
+    if (tags.length) return tags.length === 1 && sources.includes(tags[0]) ? tags[0] : 'browser';
+    if (!document.referrer) return 'browser';
+    try {
+      const host = new URL(document.referrer).hostname;
+      if (host === 'github.com') return 'github';
+      if (host === 'www.raymonddeoliveira.com') return 'website';
+      if (host === 'freesoft-100.com') return 'freesoft100';
+      if (host === 'softonic.com' || host.endsWith('.softonic.com')) return 'softonic';
+    } catch { return 'browser'; }
+    return 'browser';
+  }
+
+  const source = channel();
+  const repo = 'https://github.com/raydeoliveira/glassweave';
+  function updateOffer() {
+    const tag = lang.value;
+    const copy = labels[tag];
+    el('offer-note').textContent = copy.note;
+    el('offer-guide').textContent = copy.guide;
+    el('offer-guide').href = repo + (tag === 'en' ? '#try-the-free-cli'
+      : '/blob/main/docs/start.md#' + tag.toLowerCase());
+    el('offer-buy').textContent = copy.buy;
+    const params = new URLSearchParams({
+      utm_source: source, utm_medium: 'referral', utm_campaign: 'glassweave',
+      utm_content: 'checker', utm_term: tag
+    });
+    el('offer-buy').href = 'https://buy.polar.sh/polar_cl_RVXA4XqANyC7aXm12WybluTFQ7u2cxvoClgln2MWxuk?' + params;
+  }
+
+  const requested = location.hash.slice(1);
+  if (Object.hasOwn(labels, requested)) {
+    lang.value = requested;
+    translate();
+  }
+  lang.addEventListener('change', updateOffer);
+  updateOffer();
+})();
+</script>
