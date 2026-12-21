@@ -98,12 +98,27 @@
       : '/blob/main/docs/start.md#' + tag.toLowerCase());
     el('offer-buy').textContent = copy.buy;
     const params = new URLSearchParams({
+      reference_id: 'v1.glassweave.' + source + '.referral.checker.' + tag,
       utm_source: source, utm_medium: 'referral', utm_campaign: 'glassweave',
       utm_content: 'checker', utm_term: tag
     });
     el('offer-buy').href = 'https://buy.polar.sh/polar_cl_RVXA4XqANyC7aXm12WybluTFQ7u2cxvoClgln2MWxuk?' + params;
   }
 
+  function markCheckout(event) {
+    if (!event.isTrusted || !navigator.userActivation?.isActive || event.defaultPrevented) return
+    if (event.button !== (event.type === "auxclick" ? 1 : 0)) return
+    const link = event.target.closest("a[href]")
+    if (!link || !link.href.startsWith("https://buy.polar.sh/polar_cl_")) return
+    const original = link.href
+    const url = new URL(original)
+    const ref = url.searchParams.get("reference_id")
+    if (!ref?.startsWith("v1.") || ref.endsWith(".click")) return
+    url.searchParams.set("reference_id", ref + ".click")
+    link.href = url.href
+    setTimeout(() => { if (link.href === url.href) link.href = original }, 0)
+  }
+  for (const type of ["click","auxclick"]) document.addEventListener(type, markCheckout)
   const requested = location.hash.slice(1);
   if (Object.hasOwn(labels, requested)) {
     lang.value = requested;
