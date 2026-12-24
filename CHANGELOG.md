@@ -2,6 +2,20 @@
 
 All notable changes to GlassWeave are documented in this file.
 
+## GlassWeave Vista 0.1.0 - 2026-12-23
+
+This is the first public build of the Mac app. You find it with the files of version 0.2.4.
+
+- Turn a JPEG, PNG or HEIC photo, or one of three built-in landscapes, into a picture with depth. It drifts slowly or follows the pointer.
+- Set it as a live wallpaper on one display. It stays when you close the window and comes back the next time you open Vista. Remove it from the menu bar icon or the Dock menu.
+- Save a 5-second MP4 loop or a web page that follows the pointer. Both are free.
+- Camera head tracking and side-by-side 3D need a GlassWeave Pro key. The camera starts only after you confirm it, never at launch.
+- Vista shares its license file with the `glassweave` command. A file from 0.2.4 or older needs one online check. A file copied from another Mac needs the key again.
+
+## [0.2.4] - 2026-12-20
+
+- The command checks that your Polar key belongs to GlassWeave before it asks for a device seat. The free commands still work without a key.
+
 ## [0.2.3] - 2026-12-19
 
 - The macOS CLI and `weave_lenticular_frame` can read and write `half-tab` PNGs. Two 1920 × 1080 eyes occupy one 1920 × 1080 frame. Existing `tab` output keeps both eyes at full height. A dry run checks for uneven halves without writing a file. Half-TAB output follows the same Pro rules as TAB.
