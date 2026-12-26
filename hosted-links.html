@@ -72,7 +72,7 @@
       "buy": "GlassWeave Pro · 29 دولارًا أمريكيًا لمرة واحدة"
     }
   };
-  const sources = ["website", "google", "bing", "duckduckgo", "baidu", "yandex", "naver", "yahoo", "brave", "chatgpt", "perplexity", "softonic", "freesoft100", "videohelp", "majorgeeks", "impress", "solution_directory", "glama", "github", "uptodown", "search", "directory", "scoop", "homelab", "awesome_mac", "homebrew", "hardware", "dxzone", "slunecnice", "programosy", "hackaday"];
+  const sources = ["website", "google", "bing", "duckduckgo", "baidu", "yandex", "naver", "yahoo", "brave", "chatgpt", "perplexity", "softonic", "freesoft100", "videohelp", "majorgeeks", "impress", "solution_directory", "glama", "github", "uptodown", "search", "directory", "scoop", "homelab", "awesome_mac", "homebrew", "hardware", "dxzone", "slunecnice", "programosy", "hackaday", "share"];
   function channel() {
     const tags = new URLSearchParams(location.search).getAll('src');
     if (tags.length) return tags.length === 1 && sources.includes(tags[0]) ? tags[0] : 'browser';

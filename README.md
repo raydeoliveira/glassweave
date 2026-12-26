@@ -62,6 +62,8 @@ If you need all four tools, the [$49 Spatial bundle](https://buy.polar.sh/polar_
 
 ## GlassWeave Vista (Mac app)
 
+[Try the moving scene in your browser](https://raydeoliveira.github.io/scoop-hardware/apps/vista.html). Drag across the lake to see the near trees move against the mountains. The demo works on a phone without a camera.
+
 ![A sunset over a mountain lake. Trees, sailboat and mountains drift at different speeds, so the drawing looks deep.](docs/vista/sunset-loop.webp)
 
 GlassWeave Vista gives a JPEG, PNG or HEIC photo depth. Near and far parts drift slowly, or they follow the pointer. The app estimates depth from the main subject, and you can load your own depth map instead. It also comes with three landscapes, such as the one above.
