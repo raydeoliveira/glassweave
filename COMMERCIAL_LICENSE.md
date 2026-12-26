@@ -20,3 +20,10 @@ copyright holder, redistribution, resale, or license bypass is prohibited.
 THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED. THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY DISPLAY OR HARDWARE
 MALFUNCTION ARISING FROM USE OF THIS SOFTWARE.
+
+4. GLASSWEAVE VISTA
+This clarification also applies to previously downloaded official Vista
+builds. End users may use live wallpapers with Pointer and Orbit motion
+and save ordinary-screen images, MP4 loops and interactive HTML cards
+without a key. Live camera tracking and Full SBS export require GlassWeave
+Pro. All other terms remain unchanged.
